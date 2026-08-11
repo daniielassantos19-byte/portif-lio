@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IA Generativa Aplicada à Programação - ChatGPT - Portfólio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#7b0190",
+                        "on-primary-container": "#354484",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary": "#ffffff",
+                        "background": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "on-secondary-fixed": "#350040",
+                        "primary": "#4b5a9c",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed-variant": "#334282",
+                        "tertiary-container": "#abb2ff",
+                        "secondary-fixed": "#ffd6ff",
+                        "surface-tint": "#4b5a9c",
+                        "surface-container-high": "#e7e8e9",
+                        "on-surface": "#191c1d",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#6f0083",
+                        "inverse-primary": "#b8c4ff",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "outline": "#767681",
+                        "tertiary": "#4953bc",
+                        "on-background": "#191c1d",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-low": "#f3f4f5",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "primary-container": "#a5b4fc",
+                        "secondary": "#972cab",
+                        "on-tertiary-fixed": "#000767",
+                        "on-primary-fixed": "#001354",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#2f3aa3",
+                        "secondary-container": "#ee7fff",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-container": "#313ca4",
+                        "tertiary-fixed-dim": "#bdc2ff",
+                        "tertiary-fixed": "#e0e0ff",
+                        "outline-variant": "#c6c5d2",
+                        "surface-bright": "#f8f9fa",
+                        "on-surface-variant": "#454650",
+                        "secondary-fixed-dim": "#f8acff",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#b8c4ff",
+                        "primary-fixed": "#dde1ff",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "stack-lg": "48px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "container-max": "1200px",
+                        "unit": "8px",
+                        "stack-sm": "12px",
+                        "section-py": "96px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-code": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-code": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'glass-gradient': 'linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.3) 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            background-image: 
+                radial-gradient(at 0% 0%, theme('colors.primary-fixed') 0px, transparent 50%),
+                radial-gradient(at 100% 0%, theme('colors.secondary-fixed') 0px, transparent 50%),
+                radial-gradient(at 100% 100%, theme('colors.tertiary-fixed') 0px, transparent 50%);
+            background-attachment: fixed;
+            color: theme('colors.on-background');
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 30px rgba(129, 140, 248, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(129, 140, 248, 0.15);
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, theme('colors.primary'), theme('colors.secondary'));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 24px;
+            width: 2px;
+            background: linear-gradient(to bottom, theme('colors.primary-fixed'), theme('colors.secondary-fixed'));
+            z-index: -1;
+        }
+        
+        @media (min-width: 768px) {
+            .timeline-line::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        
+        /* Reveal animation classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/60 dark:bg-surface/60 backdrop-blur-xl border-b border-on-surface/5 shadow-[0_10px_30px_rgba(129,140,248,0.1)] transition-all duration-300" id="navbar">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-20">
+<a aria-label="Home" class="font-display-lg text-headline-md font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary z-10" href="#">
+                Daniela Santos 
+            </a>
+<!-- Desktop Nav -->
+<div class="hidden md:flex items-center gap-6">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 cursor-pointer active:scale-95 transition-transform" href="#inicio">Início</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95 hover:bg-white/40 rounded-md px-3 py-1" href="#sobre">Sobre</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95 hover:bg-white/40 rounded-md px-3 py-1" href="#conhecimentos">Conhecimentos</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95 hover:bg-white/40 rounded-md px-3 py-1" href="#tecnologias">Tecnologias</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95 hover:bg-white/40 rounded-md px-3 py-1" href="#projetos">Projetos</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:scale-95 hover:bg-white/40 rounded-md px-3 py-1" href="#contato">Contato</a>
+<a class="ml-4 px-6 py-2 rounded-full bg-gradient-to-r from-primary-container to-secondary-fixed text-on-primary-container font-bold hover:shadow-lg hover:-translate-y-0.5 transition-all" href="#contato">Currículo</a>
+</div>
+<!-- Mobile Menu Button -->
+<button aria-label="Menu" class="md:hidden text-on-surface p-2 z-10" id="mobile-menu-btn">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+<!-- Mobile Nav Overlay -->
+<div class="fixed inset-0 bg-surface/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 hidden opacity-0 transition-opacity duration-300 z-0" id="mobile-menu">
+<a class="font-headline-md text-primary mobile-link" href="#inicio">Início</a>
+<a class="font-headline-md text-on-surface-variant mobile-link" href="#sobre">Sobre</a>
+<a class="font-headline-md text-on-surface-variant mobile-link" href="#conhecimentos">Conhecimentos</a>
+<a class="font-headline-md text-on-surface-variant mobile-link" href="#projetos">Projetos</a>
+<a class="font-headline-md text-on-surface-variant mobile-link" href="#contato">Contato</a>
+</div>
+</nav>
+<main class="pt-24 md:pt-32">
+<!-- 1. Hero Section -->
+<section class="min-h-[870px] flex items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-py relative" id="inicio">
+<!-- Decorative floating elements -->
+<div class="absolute top-1/4 left-10 w-24 h-24 bg-primary-fixed rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float"></div>
+<div class="absolute bottom-1/4 right-10 w-32 h-32 bg-secondary-fixed rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-float" style="animation-delay: 2s;"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full relative z-10">
+<div class="flex flex-col gap-6 order-2 md:order-1 text-center md:text-left">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high/50 border border-outline-variant/30 w-fit mx-auto md:mx-0">
+<span class="material-symbols-outlined text-tertiary text-sm">auto_awesome</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-wider uppercase">Portfolio 2024</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background">
+                        IA Generativa Aplicada à programação - ChatGPT<span class="gradient-text">Programação</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        ChatGPT • Programação • APIs • Chatbots • Inteligência Artificial
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg mx-auto md:mx-0">
+                        Olá, sou <strong class="text-primary">Daniela Santos </strong>. Graduanda em Inteligência Artificial, com conhecimentos em Inteligência Artificial Generativa, Engenharia de Prompts, Agentes de IA e Análise de Dados. Possuo formação complementar voltada ao desenvolvimento, teste e validação de soluções utilizando Vertex AI, Microsoft AI Foundry, APIs de LLM e técnicas de RAG.
+                    </p>
+<div class="flex flex-wrap gap-4 mt-4 justify-center md:justify-start">
+<a class="px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-on-primary font-bold hover:shadow-lg hover-lift" href="#conhecimentos">
+                            Ver conhecimentos
+                        </a>
+<a class="px-6 py-3 rounded-xl bg-white/50 border border-outline-variant/50 text-primary font-bold hover:bg-white/80 hover-lift backdrop-blur-sm" href="#projetos">
+                            Ver projetos
+                        </a>
+</div>
+</div>
+<div class="order-1 md:order-2 flex justify-center items-center relative">
+<div class="w-64 h-64 md:w-80 md:h-80 rounded-full p-2 bg-gradient-to-tr from-primary via-secondary to-tertiary animate-float relative z-10 hover-lift">
+<div class="w-full h-full rounded-full overflow-hidden bg-surface-container border-4 border-white">
+<img alt="Foto de perfil" class="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500" data-alt="A professional, modern headshot of a young tech student smiling, brightly lit against a soft, abstract pastel background featuring subtle geometric shapes and light flares, conveying a sense of innovation and approachability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD87jUbUVltUxfy6r3cX8mD6mx1EqT4ksrFgaJ6vL_8WM0xYQC9KRueoxJf3u28DYu0I20KD9wvJzrRtP5_E9sFlfjB0eYnsVocQxBeJBTBWmCJDvWoc2eU4LwS-OsSMgV-1qVdXohwZYBSOCAHH5955ODPCxZ-ZqF0FQSRnYHl_u5_B4RloDjWAjulKlGwn43Bj1JlLEd1M5HV-XZ8lyykRpaAwhlVDGuloIv7w9Pi2Bz2aSBScMBa"/>
+</div>
+</div>
+<!-- Tech orbital elements -->
+<div class="absolute top-10 right-10 md:right-20 bg-white/80 backdrop-blur-md p-3 rounded-2xl shadow-lg border border-white/50 animate-float" style="animation-delay: 1s;">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="absolute bottom-10 left-10 md:left-20 bg-white/80 backdrop-blur-md p-3 rounded-2xl shadow-lg border border-white/50 animate-float" style="animation-delay: 2.5s;">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">code</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Sobre a Formação -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-py reveal" id="sobre">
+<div class="text-center mb-12">
+<h2 class="font-headline-md text-headline-md text-on-background mb-4">Sobre a <span class="text-tertiary">Formação</span></h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
+                    Graduanda em Inteligência Artificial, com conhecimentos em Inteligência Artificial Generativa, Engenharia de Prompts, Agentes de IA e Análise de Dados. Possuo formação complementar voltada ao desenvolvimento, teste e validação de soluções utilizando Vertex AI, Microsoft AI Foundry, APIs de LLM e técnicas de RAG.
+                </p>
+</div>
+<div class="glass-card rounded-3xl p-8 md:p-12 max-w-4xl mx-auto hover-lift">
+<div class="flex flex-col md:flex-row gap-8 items-center md:items-start">
+<div class="w-24 h-24 rounded-2xl bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-5xl text-on-primary-container">school</span>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">IA Generativa Aplicada à Programação</h3>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold mb-4">SENAI Ary Torres</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+<div class="flex items-center gap-3 bg-surface-container-low/50 p-3 rounded-xl">
+<span class="material-symbols-outlined text-secondary">schedule</span>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Carga Horária</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">48 horas</p>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low/50 p-3 rounded-xl">
+<span class="material-symbols-outlined text-tertiary">person</span>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Professor</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">Leandro Toniati</p>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low/50 p-3 rounded-xl">
+<span class="material-symbols-outlined text-primary">memory</span>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Foco</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">Inteligência Artificial</p>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low/50 p-3 rounded-xl">
+<span class="material-symbols-outlined text-secondary">terminal</span>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Prática</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">Programação &amp; APIs</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. O que aprendi (Bento Grid) -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-py reveal" id="conhecimentos">
+<div class="text-center mb-12">
+<h2 class="font-headline-md text-headline-md text-on-background mb-4">O que <span class="text-primary">Aprendi</span></h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
+                    Conceitos e ferramentas dominadas durante a jornada de formação.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="glass-card rounded-2xl p-6 hover-lift flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-primary-fixed text-2xl">psychology</span>
+</div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">Conceitos de IA</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Fundamentos teóricos sobre como as inteligências artificiais operam e seus diferentes tipos.</p>
+</div>
+<!-- Card 2 -->
+<div class="glass-card rounded-2xl p-6 hover-lift flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-secondary-fixed text-2xl">model_training</span>
+</div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">Machine Learning</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Entendimento de algoritmos que permitem aos sistemas aprenderem a partir de dados.</p>
+</div>
+<!-- Card 3 -->
+<div class="glass-card rounded-2xl p-6 hover-lift flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-2xl">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">IA Generativa</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Criação de textos, códigos e imagens utilizando modelos avançados como ChatGPT.</p>
+</div>
+<!-- Card 4 -->
+<div class="glass-card rounded-2xl p-6 hover-lift flex flex-col gap-4 lg:col-span-2">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-primary-container text-2xl">integration_instructions</span>
+</div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">Python</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Linguagem base para manipulação de dados e integração com bibliotecas de inteligência artificial, criando scripts poderosos de automação e análise.</p>
+</div>
+<!-- Card 5 -->
+<div class="glass-card rounded-2xl p-6 hover-lift flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-secondary-container text-2xl">web</span>
+</div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">Web Dev</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Criação de interfaces web modernas com HTML5, CSS3 e JavaScript.</p>
+</div>
+<!-- Card 6 -->
+<div class="glass-card rounded-2xl p-6 hover-lift flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-surface text-2xl">code_blocks</span>
+</div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">GitHub</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Versionamento de código e colaboração em projetos de software.</p>
+</div>
+<!-- Card 7 -->
+<div class="glass-card rounded-2xl p-6 hover-lift flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-tertiary-container text-2xl">coffee</span>
+</div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">Java + IA</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Desenvolvimento de aplicações robustas em Java integradas com modelos de IA.</p>
+</div>
+<!-- Card 8 -->
+<div class="glass-card rounded-2xl p-6 hover-lift flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed-dim flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-primary-fixed text-2xl">api</span>
+</div>
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface">APIs &amp; Chatbots</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Consumo de APIs RESTful e desenvolvimento de assistentes virtuais inteligentes.</p>
+</div>
+</div>
+</section>
+<!-- 4. Tecnologias (Chips) -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 reveal" id="tecnologias">
+<div class="glass-card rounded-3xl p-8 md:p-12 text-center">
+<h3 class="font-headline-md text-headline-md text-on-background mb-8">Tecnologias Exploradas</h3>
+<div class="flex flex-wrap justify-center gap-4">
+<div class="px-6 py-3 rounded-full bg-primary-fixed/30 border border-primary-fixed text-on-primary-fixed-variant font-label-code text-label-code flex items-center gap-2 hover:bg-primary-fixed/50 transition-colors cursor-default">
+<span class="material-symbols-outlined text-sm">smart_toy</span> ChatGPT
+                    </div>
+<div class="px-6 py-3 rounded-full bg-secondary-fixed/30 border border-secondary-fixed text-on-secondary-fixed-variant font-label-code text-label-code flex items-center gap-2 hover:bg-secondary-fixed/50 transition-colors cursor-default">
+<span class="material-symbols-outlined text-sm">terminal</span> Python
+                    </div>
+<div class="px-6 py-3 rounded-full bg-tertiary-fixed/30 border border-tertiary-fixed text-on-tertiary-fixed-variant font-label-code text-label-code flex items-center gap-2 hover:bg-tertiary-fixed/50 transition-colors cursor-default">
+<span class="material-symbols-outlined text-sm">local_cafe</span> Java
+                    </div>
+<div class="px-6 py-3 rounded-full bg-surface-variant/50 border border-outline-variant text-on-surface-variant font-label-code text-label-code flex items-center gap-2 hover:bg-surface-variant transition-colors cursor-default">
+<span class="material-symbols-outlined text-sm">html</span> HTML5 / CSS3
+                    </div>
+<div class="px-6 py-3 rounded-full bg-primary-container/30 border border-primary-container text-on-primary-container font-label-code text-label-code flex items-center gap-2 hover:bg-primary-container/50 transition-colors cursor-default">
+<span class="material-symbols-outlined text-sm">javascript</span> JavaScript
+                    </div>
+<div class="px-6 py-3 rounded-full bg-secondary-container/30 border border-secondary-container text-on-secondary-container font-label-code text-label-code flex items-center gap-2 hover:bg-secondary-container/50 transition-colors cursor-default">
+<span class="material-symbols-outlined text-sm">cloud</span> APIs REST
+                    </div>
+<div class="px-6 py-3 rounded-full bg-inverse-surface/10 border border-inverse-surface/20 text-on-surface font-label-code text-label-code flex items-center gap-2 hover:bg-inverse-surface/20 transition-colors cursor-default">
+<span class="material-symbols-outlined text-sm">code_blocks</span> GitHub
+                    </div>
+</div>
+</div>
+</section>
+<!-- 5. Projetos -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-py reveal" id="projetos">
+<div class="text-center mb-12">
+<h2 class="font-headline-md text-headline-md text-on-background mb-4">Projetos <span class="text-secondary">Desenvolvidos</span></h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
+                    Aplicações práticas construídas durante o curso unindo programação e IA.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Projeto 1 -->
+<div class="glass-card rounded-3xl overflow-hidden hover-lift flex flex-col h-full group">
+<div class="h-48 w-full bg-surface-container-high relative overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transform group-hover:scale-105 transition-transform duration-500" data-alt="A modern web interface showing a colorful browser-based game with a glowing start button and abstract geometric backgrounds in pastel blues and purples, signifying a web-based interactive project." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDnOgISuSFJ8Dcr-6tTZSQqjfUo686VJcQ_TcpjUCJu4tJGIPF0ed-J4dirqG2cOMvdJaLIT1UOIx6PyicL9wnggEPPV3HezphhRHdbfWeP2YJUfzymHjLwLEH0YYIb3ptwGy--0CvhqwDUIZOUFtNAu_FaZca8wxxY_0NmBwdkxDyUHlwJStzJrWnc4aHVAHLKlsxvfwZxrTFPbpyoLim2wrc8AkCyPeI7lUSp4uPS-1YWcvEzs5m3')"></div>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 bg-white/80 backdrop-blur-sm rounded-full text-xs font-bold text-primary">Web</span>
+<span class="px-3 py-1 bg-white/80 backdrop-blur-sm rounded-full text-xs font-bold text-secondary">JS</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface mb-2">Jogo Web Interativo</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-1">
+                            Desenvolvimento de um jogo completo no navegador utilizando HTML, CSS e JavaScript puro. Lógica de programação aplicada de forma lúdica.
+                        </p>
+<a class="w-full py-3 rounded-xl bg-surface-container hover:bg-primary hover:text-white text-primary font-bold text-center transition-colors flex items-center justify-center gap-2" href="#">
+                            Ver projeto <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Projeto 2 -->
+<div class="glass-card rounded-3xl overflow-hidden hover-lift flex flex-col h-full group">
+<div class="h-48 w-full bg-surface-container-high relative overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transform group-hover:scale-105 transition-transform duration-500" data-alt="A sleek desktop application interface with a dark mode aesthetic, showing lines of Java code integrated with AI data visualization charts, glowing gently with pastel blue and lilac accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBazGGEdAkueI7iJPOXcqayxr_qoXUSJRfCiIJSoU6D9xjxPTuN6Hk8AIP2qp7AYVcsNDVWn9QN6uRP66qmnbTX4a7hmYDAXxiF1PR-aiMOT3oFwE2c-460AFVGSf-VLKbSxTMmHjBltA0T1oRzAmsvv-O51CTRSafiVMyc8R4aGiG2cB1uGlpeo4RQYIjmJRr4lmuvh0MQ65UeALL7I2NkefCb3YBR73vE0opiVJ_fNsxwXRhaQWfz')"></div>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 bg-white/80 backdrop-blur-sm rounded-full text-xs font-bold text-tertiary">Java</span>
+<span class="px-3 py-1 bg-white/80 backdrop-blur-sm rounded-full text-xs font-bold text-primary">IA</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface mb-2">App Desktop Java + IA</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-1">
+                            Aplicação robusta construída em Java que consome modelos de IA para processamento e análise de dados locais, com interface gráfica amigável.
+                        </p>
+<a class="w-full py-3 rounded-xl bg-surface-container hover:bg-primary hover:text-white text-primary font-bold text-center transition-colors flex items-center justify-center gap-2" href="#">
+                            Ver projeto <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Projeto 3 -->
+<div class="glass-card rounded-3xl overflow-hidden hover-lift flex flex-col h-full group">
+<div class="h-48 w-full bg-surface-container-high relative overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transform group-hover:scale-105 transition-transform duration-500" data-alt="A modern smartphone interface displaying a sophisticated chat UI with glowing message bubbles in pastel gradients. The interface suggests an intelligent chatbot communicating via an API connection." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCsIVNbL1ABVmsZMLsMWRNFVYtfJLyr8-GZ7IBd9Em4OuTJq0AcofjYXYHw1qgi7c8RGPM_Ci_GYm__Bw7uw5o77HnUNiPw15AwUcKKSiaQK0UzlA8nl41QYnvPdsSf9Ep42-PTM6KAqxD4lFHC8IcgQzdNS_0J-OWZUCnDuMdpt0BVcyql6ksYjYs1y4GdKgdIgYnu-tHnyY8t5MnI_5fix-jWBZUf4KrTxVrKfUmfrJtVL3abIiPU')"></div>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="px-3 py-1 bg-white/80 backdrop-blur-sm rounded-full text-xs font-bold text-primary">Python</span>
+<span class="px-3 py-1 bg-white/80 backdrop-blur-sm rounded-full text-xs font-bold text-secondary">API</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<h3 class="font-headline-md text-body-lg font-bold text-on-surface mb-2">Chatbot Inteligente</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-1">
+                            Assistente virtual integrado com a API do ChatGPT, capaz de manter conversas contextuais e auxiliar usuários em tarefas específicas do domínio.
+                        </p>
+<a class="w-full py-3 rounded-xl bg-surface-container hover:bg-primary hover:text-white text-primary font-bold text-center transition-colors flex items-center justify-center gap-2" href="#">
+                            Ver projeto <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Jornada de Aprendizagem (Timeline) -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-py reveal">
+<div class="text-center mb-16">
+<h2 class="font-headline-md text-headline-md text-on-background mb-4">Jornada de <span class="text-primary">Aprendizagem</span></h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
+                    Passo a passo do desenvolvimento das minhas habilidades durante a formação.
+                </p>
+</div>
+<div class="relative timeline-line max-w-3xl mx-auto pl-12 md:pl-0">
+<!-- Step 1 -->
+<div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-12 w-full md:even:flex-row-reverse group">
+<div class="absolute -left-12 md:left-1/2 md:-ml-4 w-8 h-8 rounded-full bg-white border-4 border-primary shadow-md flex items-center justify-center z-10 group-hover:scale-125 transition-transform duration-300"></div>
+<div class="w-full md:w-[45%] glass-card p-5 rounded-2xl md:text-right hover-lift">
+<span class="font-label-caps text-label-caps text-primary mb-1 block">Passo 1</span>
+<h4 class="font-headline-md text-body-lg font-bold text-on-surface mb-2">Fundamentos de Programação</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Lógica, variáveis e estruturas de controle.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-12 w-full md:even:flex-row-reverse group">
+<div class="absolute -left-12 md:left-1/2 md:-ml-4 w-8 h-8 rounded-full bg-white border-4 border-secondary shadow-md flex items-center justify-center z-10 group-hover:scale-125 transition-transform duration-300"></div>
+<div class="w-full md:w-[45%] glass-card p-5 rounded-2xl md:text-left hover-lift">
+<span class="font-label-caps text-label-caps text-secondary mb-1 block">Passo 2</span>
+<h4 class="font-headline-md text-body-lg font-bold text-on-surface mb-2">Introdução à IA</h4>
+<p class="font-body-md text-sm text-on-surface-variant">História, conceitos e tipos de inteligência artificial.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-12 w-full md:even:flex-row-reverse group">
+<div class="absolute -left-12 md:left-1/2 md:-ml-4 w-8 h-8 rounded-full bg-white border-4 border-tertiary shadow-md flex items-center justify-center z-10 group-hover:scale-125 transition-transform duration-300"></div>
+<div class="w-full md:w-[45%] glass-card p-5 rounded-2xl md:text-right hover-lift">
+<span class="font-label-caps text-label-caps text-tertiary mb-1 block">Passo 3</span>
+<h4 class="font-headline-md text-body-lg font-bold text-on-surface mb-2">Desenvolvimento Web Base</h4>
+<p class="font-body-md text-sm text-on-surface-variant">HTML e CSS para criação de interfaces de usuário.</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-12 w-full md:even:flex-row-reverse group">
+<div class="absolute -left-12 md:left-1/2 md:-ml-4 w-8 h-8 rounded-full bg-white border-4 border-primary shadow-md flex items-center justify-center z-10 group-hover:scale-125 transition-transform duration-300"></div>
+<div class="w-full md:w-[45%] glass-card p-5 rounded-2xl md:text-left hover-lift">
+<span class="font-label-caps text-label-caps text-primary mb-1 block">Passo 4</span>
+<h4 class="font-headline-md text-body-lg font-bold text-on-surface mb-2">JavaScript &amp; Dinamismo</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Manipulação do DOM e interatividade web.</p>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-12 w-full md:even:flex-row-reverse group">
+<div class="absolute -left-12 md:left-1/2 md:-ml-4 w-8 h-8 rounded-full bg-white border-4 border-secondary shadow-md flex items-center justify-center z-10 group-hover:scale-125 transition-transform duration-300"></div>
+<div class="w-full md:w-[45%] glass-card p-5 rounded-2xl md:text-right hover-lift">
+<span class="font-label-caps text-label-caps text-secondary mb-1 block">Passo 5</span>
+<h4 class="font-headline-md text-body-lg font-bold text-on-surface mb-2">Versionamento</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Controle de código com Git e GitHub.</p>
+</div>
+</div>
+<!-- Step 6 -->
+<div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-12 w-full md:even:flex-row-reverse group">
+<div class="absolute -left-12 md:left-1/2 md:-ml-4 w-8 h-8 rounded-full bg-white border-4 border-tertiary shadow-md flex items-center justify-center z-10 group-hover:scale-125 transition-transform duration-300"></div>
+<div class="w-full md:w-[45%] glass-card p-5 rounded-2xl md:text-left hover-lift">
+<span class="font-label-caps text-label-caps text-tertiary mb-1 block">Passo 6</span>
+<h4 class="font-headline-md text-body-lg font-bold text-on-surface mb-2">Python para Dados</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Scripts, análise e bibliotecas fundamentais.</p>
+</div>
+</div>
+<!-- Step 7 -->
+<div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-12 w-full md:even:flex-row-reverse group">
+<div class="absolute -left-12 md:left-1/2 md:-ml-4 w-8 h-8 rounded-full bg-white border-4 border-primary shadow-md flex items-center justify-center z-10 group-hover:scale-125 transition-transform duration-300"></div>
+<div class="w-full md:w-[45%] glass-card p-5 rounded-2xl md:text-right hover-lift">
+<span class="font-label-caps text-label-caps text-primary mb-1 block">Passo 7</span>
+<h4 class="font-headline-md text-body-lg font-bold text-on-surface mb-2">Java Orientado a Objetos</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Paradigma OO e construção de aplicações.</p>
+</div>
+</div>
+<!-- Step 8 -->
+<div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-12 w-full md:even:flex-row-reverse group">
+<div class="absolute -left-12 md:left-1/2 md:-ml-4 w-8 h-8 rounded-full bg-white border-4 border-secondary shadow-md flex items-center justify-center z-10 group-hover:scale-125 transition-transform duration-300"></div>
+<div class="w-full md:w-[45%] glass-card p-5 rounded-2xl md:text-left hover-lift">
+<span class="font-label-caps text-label-caps text-secondary mb-1 block">Passo 8</span>
+<h4 class="font-headline-md text-body-lg font-bold text-on-surface mb-2">Integração de APIs</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Comunicação entre sistemas e consumo de serviços.</p>
+</div>
+</div>
+<!-- Step 9 -->
+<div class="relative flex flex-col md:flex-row items-start md:items-center justify-between w-full md:even:flex-row-reverse group">
+<div class="absolute -left-12 md:left-1/2 md:-ml-4 w-8 h-8 rounded-full bg-white border-4 border-tertiary shadow-md flex items-center justify-center z-10 group-hover:scale-125 transition-transform duration-300"></div>
+<div class="w-full md:w-[45%] glass-card p-5 rounded-2xl md:text-right hover-lift border-2 border-primary/30">
+<span class="font-label-caps text-label-caps text-tertiary mb-1 block">Passo 9</span>
+<h4 class="font-headline-md text-body-lg font-bold text-on-surface mb-2">IA Generativa na Prática</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Criação de Chatbots e integração avançada com ChatGPT.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Certificado -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-py reveal">
+<div class="glass-card rounded-3xl p-2 bg-gradient-to-br from-primary-container via-surface to-secondary-container">
+<div class="bg-white/70 backdrop-blur-xl rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-12">
+<div class="flex-1 text-center md:text-left">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary mb-6">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span class="font-label-caps text-label-caps font-bold">Conclusão</span>
+</div>
+<h2 class="font-headline-md text-display-lg-mobile text-on-background mb-4">Formação <br/><span class="text-primary">em Destaque</span></h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 max-w-md mx-auto md:mx-0">
+                            Certificação oficial de conclusão do curso de Inteligência Artificial Generativa Aplicada à Programação pelo SENAI Ary Torres.
+                        </p>
+<button class="px-6 py-3 rounded-xl bg-primary text-white font-bold hover:shadow-lg hover:-translate-y-1 transition-all flex items-center gap-2 mx-auto md:mx-0">
+<span class="material-symbols-outlined">workspace_premium</span>
+                            Visualizar Certificado
+                        </button>
+</div>
+<div class="flex-1 w-full relative">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20 transform rotate-3 rounded-2xl"></div>
+<div class="relative bg-white p-2 rounded-2xl shadow-xl transform -rotate-2 hover:rotate-0 transition-transform duration-500">
+<img alt="Certificado de Conclusão" class="w-full h-auto rounded-xl border border-surface-container-highest" data-alt="A clean, professional digital certificate design with elegant typography, a soft white background, subtle geometric watermarks, and official-looking crests or seals, representing an AI and Programming course completion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2sH51tY2ajXqjVZGBBniza1OrCuhW2GfNc-FjOJCoCzp5o23ph5ygoVFm4KQYmwNjN1u6EToE894dgbvF4W7pYFM_ZPdEkE4fWeNxSddFDwVIGwrOhzCAdRAEXr-1FLw1MBM_xBkxMqXnsEfMYb7kkZ89P66jSB_W26ePQ5q7sA1Hmj72_WY7rZw3JfcroLIGpyVyxrNWpaorezopgYgv29tY8OBe0rgd5uhP1gqE7wIDM3IXx99v"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. Contato -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-py reveal" id="contato">
+<div class="glass-card rounded-3xl p-10 md:p-16 text-center max-w-4xl mx-auto border border-primary/10 relative overflow-hidden">
+<!-- Background decorative blur -->
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-primary-container rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+<div class="absolute -bottom-24 -left-24 w-48 h-48 bg-secondary-container rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+<div class="relative z-10">
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-4">Vamos <span class="gradient-text">Conectar?</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto mb-10">
+                        Estou sempre aberto a novas oportunidades, projetos e trocas de conhecimento na área de tecnologia e inteligência artificial.
+                    </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
+<a class="px-6 py-4 rounded-xl bg-surface-container hover:bg-white text-on-surface font-bold hover:shadow-lg transition-all flex items-center justify-center gap-3 border border-outline-variant/30 hover-lift" href="#">
+<span class="material-symbols-outlined text-2xl">mail</span>
+                            Email
+                        </a>
+<a class="px-6 py-4 rounded-xl bg-[#0a66c2]/10 hover:bg-[#0a66c2] text-[#0a66c2] hover:text-white font-bold hover:shadow-lg transition-all flex items-center justify-center gap-3 border border-[#0a66c2]/30 hover-lift" href="#">
+<span class="material-symbols-outlined text-2xl">work</span>
+                            LinkedIn
+                        </a>
+<a class="px-6 py-4 rounded-xl bg-inverse-surface/10 hover:bg-inverse-surface text-on-surface hover:text-white font-bold hover:shadow-lg transition-all flex items-center justify-center gap-3 border border-inverse-surface/30 hover-lift" href="#">
+<span class="material-symbols-outlined text-2xl">code_blocks</span>
+                            GitHub
+                        </a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg bg-surface-container-lowest dark:bg-surface-dim border-t border-outline-variant/30 mt-12">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-container-max mx-auto gap-6 text-center md:text-left">
+<div class="font-headline-md text-primary font-display-lg">
+                IA Portfolio
+            </div>
+<div class="font-label-caps text-label-caps text-tertiary dark:text-tertiary-fixed-dim">
+                Desenvolvido com 💜, tecnologia e IA
+            </div>
+<div class="flex gap-4">
+<a class="text-on-surface-variant hover:text-secondary transition-colors hover:opacity-80 font-label-caps text-label-caps" href="#">GitHub</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors hover:opacity-80 font-label-caps text-label-caps" href="#">LinkedIn</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors hover:opacity-80 font-label-caps text-label-caps" href="#">Email</a>
+</div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mt-4 md:mt-0 w-full md:w-auto">
+                © 2026 [SEU NOME]
+            </div>
+</div>
+</footer>
+<script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                // Small delay to allow display:block to apply before animating opacity
+                setTimeout(() => {
+                    mobileMenu.classList.remove('opacity-0');
+                    menuBtn.querySelector('span').innerText = 'close';
+                }, 10);
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            } else {
+                mobileMenu.classList.add('opacity-0');
+                menuBtn.querySelector('span').innerText = 'menu';
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }, 300);
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if(isMenuOpen) {
+                    menuBtn.click();
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+
+        // Navbar blur on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('bg-white/60', 'bg-white/80');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('bg-white/80', 'bg-white/60');
+            }
+        });
+    </script>
+</body></html>
